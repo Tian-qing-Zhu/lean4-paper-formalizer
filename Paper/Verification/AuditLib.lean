@@ -28,7 +28,7 @@ def allowedAxioms : Array Name :=
   `Lean.ofReduceBool`, or `Lean.trustCompiler`).
 -/
 elab "#audit_axioms " id:ident : command => do
-  let declName ← realizeGlobalConstNoOverload id
+  let declName ← liftCoreM (realizeGlobalConstNoOverload id)
   let axioms ← collectAxioms declName
   let mut forbidden : Array Name := #[]
   for ax in axioms do
@@ -45,15 +45,16 @@ elab "#audit_axioms " id:ident : command => do
   rather than relying only on source-text hashes.
 -/
 elab "#dump_spec_fingerprint " id:ident : command => do
-  let declName ← realizeGlobalConstNoOverload id
+  let declName ← liftCoreM (realizeGlobalConstNoOverload id)
   let env ← getEnv
   let some cinfo := env.find? declName
     | throwError m!"[FINGERPRINT_FAIL] Constant `{declName}` not found in environment."
+  let typeStr := (toString cinfo.type).replace "\n" " "
   let valStr :=
-    match cinfo.value? with
-    | some v => reprStr v
+    match cinfo.value? (allowOpaque := true) with
+    | some v => (toString v).replace "\n" " "
     | none => "<no-value>"
-  logInfo m!"[SPEC_FINGERPRINT] name={declName} | levels={cinfo.levelParams} | type={reprStr cinfo.type} | value={valStr}"
+  logInfo m!"[SPEC_FINGERPRINT] name={declName} | levels={cinfo.levelParams} | type={typeStr} | value={valStr}"
 
 /--
   `#dump_const_deps <decl>`
@@ -61,12 +62,12 @@ elab "#dump_spec_fingerprint " id:ident : command => do
   so the harness can verify that the actual proof graph matches `blueprint/dag.json`.
 -/
 elab "#dump_const_deps " id:ident : command => do
-  let declName ← realizeGlobalConstNoOverload id
+  let declName ← liftCoreM (realizeGlobalConstNoOverload id)
   let env ← getEnv
   let some cinfo := env.find? declName
     | throwError m!"[DEPS_FAIL] Constant `{declName}` not found in environment."
   let mut used : Array Name := cinfo.type.getUsedConstants
-  if let some v := cinfo.value? then
+  if let some v := cinfo.value? (allowOpaque := true) then
     used := used ++ v.getUsedConstants
   let mut paperDeps : Array Name := #[]
   for u in used do

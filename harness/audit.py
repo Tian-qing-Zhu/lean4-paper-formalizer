@@ -246,7 +246,12 @@ def audit_lean(root: Path) -> AuditReport:
         return report
 
     if build_proc.returncode != 0:
-        report.errors.append(f"`lake build` failed (exit {build_proc.returncode}):\n{build_proc.stderr or build_proc.stdout}")
+        build_output = "\n".join(
+            part for part in (build_proc.stdout.strip(), build_proc.stderr.strip()) if part
+        )
+        report.errors.append(
+            f"`lake build` failed (exit {build_proc.returncode}):\n{build_output}"
+        )
         return report
 
     audit_file = root / "Paper" / "Verification" / "FinalAudit.lean"

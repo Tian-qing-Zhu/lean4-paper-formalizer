@@ -32,5 +32,7 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Run Lean 4 build, FinalAudit axiom gate & dependency diff
+      - name: Build Lean 4 project
+        run: lake build
+      - name: Run FinalAudit axiom gate & dependency diff
         run: python3 -m harness.cli audit-lean
