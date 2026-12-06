@@ -2,7 +2,7 @@
 
 A verification-first starter repository for formalizing full mathematical papers in **Lean 4** using AI agents without dropping edge cases, weakening statements, or skipping intermediate lemmas.
 
-> **New here?** Read the step-by-step usage guide in **[HOW_TO_USE.md](HOW_TO_USE.md)** for a file-by-file walkthrough, exact agent invocation order, and CLI reference.
+> **New here?** Read the step-by-step usage guide in **[HOW_TO_USE.md](HOW_TO_USE.md)** for a file-by-file walkthrough, exact agent invocation order, and CLI reference. For known v1 limitations and planned v2 refinements, see **[PROPOSED_MODIFICATIONS.md](PROPOSED_MODIFICATIONS.md)**.
 
 It implements all four anti-"lost-in-translation" mechanisms as hard mechanical gates:
 
