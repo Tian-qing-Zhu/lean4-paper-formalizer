@@ -1,0 +1,12 @@
+{
+  "freeze_version": 1,
+  "frozen_at_utc": "2026-12-06T13:18:21.341641+00:00",
+  "note": "Initial starter scaffold freeze",
+  "dag_spec_sha256": "1b0479ba86ccb7071e0d8ecf136100187640efaaadcef38f5436336c543199d3",
+  "files": {
+    "Paper/Defs.lean": "83e240ec0f3b294bcc71f5748131d2a3a6a096325f5bc3073b426a5d2b5e2008",
+    "Paper/ExternalHypotheses.lean": "9776d99332d9fec20b448c8a08a4f468598fd849c1bbf121b983b2e9e980b343",
+    "Paper/Statements/Sec1_Specs.lean": "9feae81741b739ef55a7d53d1252de269e9759418d9547fe249af970e956680e"
+  },
+  "lean_ast_fingerprints": {}
+}

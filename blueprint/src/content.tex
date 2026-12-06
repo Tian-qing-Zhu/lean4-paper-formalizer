@@ -1,0 +1,60 @@
+% Lean Blueprint Source (1-to-1 aligned with `blueprint/dag.json`)
+% Every numbered definition, cited hypothesis, lemma, and theorem has a unique
+% \label{...}, explicit \lean{...} mapping, and \uses{...} DAG edges.
+
+\section{Monotone Orbit Stabilization and Bounded Fixed Points}
+
+% Standing assumption for Section 1: f : N -> N is monotone.
+
+\begin{definition}[Monotone Map]
+  \label{def:monotone}
+  \lean{Paper.Defs.IsMonotone}
+  \leanok
+  A function $f : \mathbb{N} \to \mathbb{N}$ is \emph{monotone} if $m \le n \implies f(m) \le f(n)$.
+\end{definition}
+
+\begin{definition}[Fixed Point]
+  \label{def:fixed_point}
+  \lean{Paper.Defs.IsFixedPoint}
+  \leanok
+  A natural number $x \in \mathbb{N}$ is a \emph{fixed point} of $f$ if $f(x) = x$.
+\end{definition}
+
+\begin{definition}[Upper Bound]
+  \label{def:bounded_by}
+  \lean{Paper.Defs.BoundedBy}
+  \leanok
+  A function $f : \mathbb{N} \to \mathbb{N}$ is \emph{bounded above by $B$} if $f(n) \le B$ for all $n \in \mathbb{N}$.
+\end{definition}
+
+\begin{definition}[Function Iteration]
+  \label{def:iter}
+  \lean{Paper.Defs.iter}
+  \leanok
+  The $k$-fold iterate $\mathrm{iter}(f, k, x)$ is defined by $\mathrm{iter}(f, 0, x) = x$ and $\mathrm{iter}(f, k+1, x) = f(\mathrm{iter}(f, k, x))$.
+\end{definition}
+
+\begin{hypothesis}[Smith (2019), Theorem 2.1 — Explicit External Citation]
+  \label{ext:smith_2019_thm2_1}
+  \lean{Paper.ExternalHypotheses.Smith2019_Thm2_1_Hyp}
+  \uses{def:monotone, def:bounded_by, def:iter}
+  \leanok
+  Every monotone function $f : \mathbb{N} \to \mathbb{N}$ bounded above by $B$ satisfies
+  $\mathrm{iter}(f, k+1, 0) = \mathrm{iter}(f, k, 0)$ for some $k \le B$.
+\end{hypothesis}
+
+\begin{lemma}[Nondecreasing Orbit]
+  \label{lem:orbit_nondecreasing}
+  \lean{Paper.Statements.Lemma_1_1_Spec, Paper.Proofs.lemma_1_1}
+  \uses{def:monotone, def:iter}
+  \leanok
+  If $f : \mathbb{N} \to \mathbb{N}$ is monotone, then $\mathrm{iter}(f, k, 0) \le \mathrm{iter}(f, k+1, 0)$ for all $k \in \mathbb{N}$.
+\end{lemma}
+
+\begin{theorem}[Bounded Fixed Point]
+  \label{thm:bounded_fixed_point}
+  \lean{Paper.Statements.Thm_1_2_Spec, Paper.Proofs.thm_1_2}
+  \uses{def:monotone, def:fixed_point, def:bounded_by, ext:smith_2019_thm2_1, lem:orbit_nondecreasing}
+  \leanok
+  Assuming Hypothesis~\ref{ext:smith_2019_thm2_1}, every monotone map $f : \mathbb{N} \to \mathbb{N}$ bounded above by $B$ admits a fixed point $x \le B$.
+\end{theorem}

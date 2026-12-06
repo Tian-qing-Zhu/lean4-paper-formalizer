@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Git pre-commit guard enforcing the Frozen-Statement Protocol (Method 1).
+# Install with: python3 -m harness.cli install-hooks
+
+if [[ "${ALLOW_AMENDMENT:-0}" == "1" ]]; then
+  echo "[pre-commit] ALLOW_AMENDMENT=1 set: skipping frozen-path block (ensure RFC logged in audit/deviations.md)."
+  exit 0
+fi
+
+if [[ ! -f "harness/freeze.lock.json" ]]; then
+  exit 0
+fi
+
+STAGED_FROZEN=$(git diff --cached --name-only | grep -E '^(Paper/Defs\.lean|Paper/ExternalHypotheses\.lean|Paper/Statements/)' || true)
+
+if [[ -n "${STAGED_FROZEN}" ]]; then
+  echo "[pre-commit] BLOCKED: Attempted to modify frozen statement/definition files:"
+  echo "${STAGED_FROZEN}"
+  echo ""
+  echo "Prover agents cannot edit frozen files directly."
+  echo "File an Amendment RFC (audit/amendment_rfc_template.md), get approval, and run:"
+  echo "  python3 -m harness.cli amend --node <id> --reason <...> --diff <...> --approver <name>"
+  echo "Then commit with ALLOW_AMENDMENT=1 git commit ..."
+  exit 1
+fi
+
+python3 -m harness.cli validate-dag
+python3 -m harness.cli verify-freeze
+python3 -m harness.cli audit-static
